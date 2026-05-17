@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>نظام مندوب الطلبات الذكي - راشد المعمري</title>
+    
+    <style>
+        :root {
+            --primary-red: #d32f2f;      
+            --dark-blue: #1a252f;        
+            --whatsapp-green: #25d366;   
+            --status-orange: #e67e22;     
+            --body-bg: #f4f6f9;
+            --card-white: #ffffff;
+            --archive-blue: #2c3e50;
+            --purple-save: #8e44ad;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--body-bg);
+            color: #2c3e50;
+            margin: 0;
+            padding: 0;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            border-bottom: 4px solid var(--primary-red);
+        }
+
+        .container {
+            padding: 12px;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .order-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin: 15px 0 8px 0;
+            color: var(--dark-blue);
+        }
+
+        .main-order-card {
+            background: var(--card-white);
+            border-radius: 14px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            margin-bottom: 15px;
+            border-right: 6px solid var(--status-orange);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f0f4f8;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .info-row { margin: 8px 0; font-size: 13px; }
+        .info-row strong { color: #7f8c8d; display: inline-block; width: 90px; }
+        .price-tag { color: var(--primary-red); font-weight: bold; }
+
+        .flex-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; margin-bottom: 15px; }
+        
+        .action-btn {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            color: white;
+        }
+
+        .btn-phone { background-color: #2980b9; }
+        .btn-gps { background-color: #e67e22; }
+
+        .btn-done-archive {
+            width: 100%;
+            padding: 14px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(39, 174, 96, 0.2);
+        }
+
+        .lang-switch-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ebf8ff;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            margin-bottom: 12px;
+            border: 1px solid #bee3f8;
+        }
+        .lang-switch-box span { font-size: 12px; font-weight: bold; color: #2b6cb0; }
+        
+        .switch-btn {
+            background-color: #3182ce;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .whatsapp-box-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #34495e;
+            margin-top: 10px;
+            margin-bottom: 8px;
+            border-right: 3px solid var(--whatsapp-green);
+            padding-right: 6px;
+        }
+
+        .whatsapp-buttons-grid { display: flex; flex-direction: column; gap: 8px; }
+
+        .wa-grid-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+            box-sizing: border-box;
+            display: block;
+        }
+
+        .btn-wa-1 { background-color: #25d366; }
+        .btn-wa-2 { background-color: #2c3e50; }
+        .btn-wa-3 { background-color: #16a085; }
+        .btn-wa-4 { background-color: #3498db; }
+        .btn-wa-5 { background-color: #8e44ad; }
+        .btn-wa-6 { background-color: #e67e22; }
+
+        .form-panel {
+            background: var(--card-white);
+            padding: 15px;
+            border-radius: 14px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            margin-bottom: 20px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            background-color: var(--dark-blue);
+            margin-top: 10px;
+        }
+
+        .save-bank-btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            background-color: var(--purple-save);
+            margin-top: 8px;
+        }
+
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 5px; color: var(--dark-blue); }
+        .form-group input { width: 100%; padding: 10px; border: 1px solid #cbd5e0; border-radius: 8px; box-sizing: border-box; font-size: 13px; }
+
+        .archive-panel {
+            background: var(--card-white);
+            padding: 12px;
+            border-radius: 14px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            overflow-x: auto;
+        }
+
+        .archive-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            text-align: center;
+            min-width: 400px;
+        }
+
+        .archive-table th {
+            background-color: var(--archive-blue);
+            color: white;
+            padding: 10px 4px;
+            font-weight: bold;
+        }
+
+        .archive-table td {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 8px 4px;
+            color: #4a5568;
+            vertical-align: middle;
+        }
+
+        .archive-table tr:nth-child(even) { background-color: #f8fafc; }
+
+        .row-btn {
+            padding: 4px 8px;
+            border: none;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            margin: 1px;
+        }
+        .btn-edit-row { background-color: #f1c40f; color: #2c3e50; }
+        .btn-del-row { background-color: #e74c3c; }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--dark-blue);
+            color: #ffffff;
+            text-align: center;
+            padding: 10px 0;
+            font-size: 11px;
+            font-weight: 500;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.15);
+            border-top: 3px solid var(--primary-red);
+            z-index: 1000;
+        }
+        footer span { color: #f1c40f; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header>نظام مندوب الطلبات الذكي 🇴🇲</header>
+
+    <div class="container">
+
+        <div class="order-title">الطلب النشط حالياً:</div>
+
+        <div class="main-order-card">
+            <div class="card-top">
+                <span class="id-badge" id="live-order-id">رقم الطلب: #لم يحدد بعد</span>
+                <span class="status-badge" id="live-status" style="background: #fff5eb; color: var(--status-orange);">بانتظار البيانات</span>
+            </div>
+            
+            <div class="order-details">
+                <div class="info-row"><strong>المتجر:</strong> <span id="store-name">-</span></div>
+                <div class="info-row"><strong>العنوان:</strong> <span id="delivery-address">-</span></div>
+                <div class="info-row"><strong>المبلغ المطلوب:</strong> <span class="price-tag" id="order-price">-</span></div>
+            </div>
+
+            <div class="flex-buttons">
+                <a href="#" id="link-phone" class="btn-phone action-btn">📞 اتصال مباشر</a>
+                <a href="#" id="link-gps" target="_blank" class="btn-gps action-btn">🗺️ حساب المسافة والملاحة</a>
+            </div>
+
+            <div class="lang-switch-box">
+                <span>لغة رسائل الواتساب الحالية: <strong id="current-lang-text" style="color: #27ae60;">العربية 🇸🇦</strong></span>
+                <button type="button" class="switch-btn" onclick="toggleMessageLanguage();">🔀 تغيير إلى English</button>
+            </div>
+
+            <div class="whatsapp-box-title" id="wa-section-title">إرسال رسالة جاهزة فورية للواتساب:</div>
+            
+            <div class="whatsapp-buttons-grid">
+                <a href="#" id="wa-btn-1" target="_blank" class="wa-grid-btn btn-wa-1">💬 1. طلب الموقع الصحيح + صورة المنزل</a>
+                <a href="#" id="wa-btn-2" target="_blank" class="wa-grid-btn btn-wa-2">💬 2. تم الوصول لموقعك (عند الباب)</a>
+                <a href="#" id="wa-btn-3" target="_blank" class="wa-grid-btn btn-wa-3">💬 3. خاص بالجامعة (عند الشباك)</a>
+                <a href="#" id="wa-btn-4" target="_blank" class="wa-grid-btn btn-wa-4">💬 4. إجمالي المبلغ وخيارات الدفع 💳</a>
+                <a href="#" id="wa-btn-5" target="_blank" class="wa-grid-btn btn-wa-5">💬 5. إرسال رسالة شكر راقية</a>
+                <a href="#" id="wa-btn-6" target="_blank" class="wa-grid-btn btn-wa-6">💬 6. تذكير بالتقييم في تطبيق طلبات</a>
+            </div>
+
+            <button type="button" class="btn-done-archive" onclick="archiveCurrentOrder();">✅ تم تسليم الطلب بنجاح وأرشفته</button>
+        </div>
+
+        <div class="order-title">⚙️ إعدادات المندوب الشخصية (تثبيت وتعديل رقم الحساب):</div>
+        <div class="form-panel" style="border: 1px solid #e9d8fd; background: #faf5ff;">
+            <div class="form-group">
+                <label style="color: var(--purple-save);">رقم هاتف المندوب الحالي للتحويل البنكي:</label>
+                <input type="number" id="driver-bank-phone" placeholder="أدخل رقمك الخاص هنا (مثال: 9xxxxxxx)">
+            </div>
+            <button type="button" class="save-bank-btn" onclick="saveDriverBankNumber();">💾 حفظ / تحديث رقم التحويل في هذا الهاتف</button>
+        </div>
+
+        <div class="order-title">✍️ لوحة الإدخال السريع للطلبات:</div>
+        
+        <div class="form-panel">
+            <div class="form-group"><label>رقم الطلب يدوياً:</label><input type="text" id="input-id" placeholder="مثال: 4590"></div>
+            <div class="form-group"><label>رقم هاتف العميل (من 8 أرقام):</label><input type="number" id="input-phone" placeholder="مثال: 97744772"></div>
+            <div class="form-group"><label>اسم المتجر / المطعم:</label><input type="text" id="input-store" placeholder="مثال: KFC الخوير"></div>
+            <div class="form-group"><label>عنوان التوصيل أو اسم المنطقة للعميل:</label><input type="text" id="input-address" placeholder="مثال: الموالح الجنوبية"></div>
+            <div class="form-group"><label>المبلغ المطلوب (ر.ع.):</label><input type="text" id="input-price" placeholder="مثال: 3.500"></div>
+            
+            <button type="button" class="submit-btn" onclick="applySystemData();">📥 اعتماد ونشر الطلب المكتوب</button>
+        </div>
+
+        <div class="order-title">📊 السجل المحفوظ (لا يمسح إلا يدوياً):</div>
+        
+        <div class="archive-panel">
+            <table class="archive-table">
+                <thead>
+                    <tr>
+                        <th>الطلب</th>
+                        <th>الهاتف</th>
+                        <th>المتجر</th>
+                        <th>المبلغ</th>
+                        <th>التحكم</th>
+                    </tr>
+                </thead>
+                <tbody id="archive-table-body">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        تم التطوير وفكرة الهندسة البرمجية بواسطة <span>راشد المعمري © 2026</span>
+    </footer>
+
+    <script>
+        let savedOrdersList = JSON.parse(localStorage.getItem('talabat_archive_v7')) || [];
+        let currentActiveOrder = null;
+        let whatsappLanguage = "ar"; 
+
+        window.onload = function() {
+            renderArchiveTable();
+            const savedBankNum = localStorage.getItem('driver_fixed_bank_number');
+            if(savedBankNum) {
+                document.getElementById('driver-bank-phone').value = savedBankNum;
+            }
+        };
+
+        function saveDriverBankNumber() {
+            const bankNum = document.getElementById('driver-bank-phone').value.trim();
+            if(!bankNum || bankNum.length < 8) {
+                alert("الرجاء إدخال رقم هاتف صحيح ومكون من 8 أرقام لحفظه أو تعديله!");
+                return;
+            }
+            localStorage.setItem('driver_fixed_bank_number', bankNum);
+            alert("تم حفظ وتحديث رقم التحويل الخاص بك بنجاح على هذا الهاتف! 💾");
+            if(currentActiveOrder) {
+                generateWhatsappLinks(); 
+            }
+        }
+
+        function applySystemData() {
+            const id = document.getElementById('input-id').value.trim();
+            const phone = document.getElementById('input-phone').value.trim();
+            const store = document.getElementById('input-store').value.trim();
+            const address = document.getElementById('input-address').value.trim();
+            const price = document.getElementById('input-price').value.trim();
+
+            if(!id || !phone || !store || !address) {
+                alert("الرجاء إدخال رقم الطلب وهاتف العميل والمتجر والعنوان!");
+                return;
+            }
+
+            currentActiveOrder = { id, phone, store, address, price: price ? price : "-" };
+
+            document.getElementById('live-order-id').innerText = "رقم الطلب: #OM-" + id;
+            document.getElementById('store-name').innerText = store;
+            document.getElementById('delivery-address').innerText = address;
+            document.getElementById('order-price').innerText = price ? (price + " ر.ع.") : "-";
+            
+            document.getElementById('live-status').innerText = "جاري التوصيل...";
+            document.getElementById('live-status').style.background = "#e6fffa";
+            document.getElementById('live-status').style.color = "#319795";
+
+            document.getElementById('link-phone').href = "tel:+968" + phone;
+            
+            const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(store)}&destination=${encodeURIComponent(address)}&travelmode=driving`;
+            document.getElementById('link-gps').href = mapsUrl;
+            
+            generateWhatsappLinks();
+            alert("تم اعتماد البيانات بنجاح!");
+        }
+
+        function generateWhatsappLinks() {
+            if(!currentActiveOrder) return;
+
+            const id = currentActiveOrder.id;
+            const phone = currentActiveOrder.phone;
+            const store = currentActiveOrder.store;
+            const price = currentActiveOrder.price;
+
+            const fixedBankNumber = localStorage.getItem('driver_fixed_bank_number') || "[أدخل رقمك الخاص في لوحة الإعدادات]";
+
+            let msg1, msg2, msg3, msg4, msg5, msg6;
+
+            if (whatsappLanguage === "ar") {
+                msg1 = `السلام عليكم، معكم مندوب طلبات. تم استلام طلبكم رقم ${id} من ${store}. أرجو منكم إرسال الموقع الصحيح للاستلام مع صورة البيت أو المبنى لتسهيل التسليم، وشكراً لكم.`;
+                msg2 = `السلام عليكم، تم الوصول إلى موقع التسليم. الرجاء استلام الطلب، أو ترك ملاحظة إذا كنتم ترغبون بوضع الطلب عند الباب. شكراً لوقتكم الثمين.`;
+                msg3 = `السلام عليكم، تم وضع الطلب عند الشباك. شكراً لكم وبالهناء والعافية.`;
+                const formattedPrice = price !== "-" ? (price + " ر.ع.") : "الموضح في التطبيق";
+                msg4 = `إجمالي مبلغ طلبكم هو ${formattedPrice}.\n\nتكرماً، هل تفضلون الدفع نقداً (كاش) أم عبر التحويل البنكي؟\n\nفي حال رغبتكم بالتحويل، يرجى الدفع على الرقم: ${fixedBankNumber}، مع إرسال إيصال التحويل فور إتمام العملية لتأكيد الاستلام. شكراً لكم.`;
+                msg5 = `يسعدني دائماً خدمتكم وتوصيل طلباتكم بكل حب وأمانة. شكراً لثقتكم الغالية واختياركم لنا، وأتمنى لكم يوماً سعيداً وطيباً.`;
+                msg6 = `تسرني معرفة رأيكم في سرعة وجودة الخدمة المقدمة لكم اليوم؛ تكرماً منكم لا تنسوا تقييمي بالنجوم الكاملة (5 نجوم) بداخل تطبيق طلبات فور إغلاق الطلب، تقييمكم يدعمني ويساعدني على الاستمرار. شكراً جزيلاً لكم.`;
+            } else {
+                msg1 = `Hello, this is Talabat delivery driver. I have picked up your order #${id} from ${store}. Kindly share your precise location and a photo of your house/building to help me deliver it quickly. Thank you!`;
+                msg2 = `Hello, I have arrived at your delivery location (I am at the door). Please come to receive your order. Thank you for your time.`;
+                msg3 = `Hello, your order has been placed at the window. Thank you so much and enjoy your meal!`;
+                const formattedPriceEn = price !== "-" ? (price + " OMR") : "as shown in the app";
+                msg4 = `The total amount for your order is ${formattedPriceEn}.\n\nWould you prefer to pay by Cash or Bank Transfer?\n\nIf you want to transfer, please send it to: ${fixedBankNumber}, and send me the receipt once done to confirm. Thank you.`;
+                msg5 = `It was my pleasure serving and delivering your order today with care. Thank you for your trust, and I wish you a wonderful day!`;
+                msg6 = `I would love to hear your feedback on my service today. Please don't forget to rate me 5 stars inside the Talabat app once the order is closed. Your rating helps me a lot. Thank you very much!`;
+            }
+
+            const baseUrl = "https://api.whatsapp.com/send?phone=968" + phone + "&text=";
+            document.getElementById('wa-btn-1').href = baseUrl + encodeURIComponent(msg1);
+            document.getElementById('wa-btn-2').href = baseUrl + encodeURIComponent(msg2);
+            document.getElementById('wa-btn-3').href = baseUrl + encodeURIComponent(msg3);
+            document.getElementById('wa-btn-4').href = baseUrl + encodeURIComponent(msg4);
+            document.getElementById('wa-btn-5').href = baseUrl + encodeURIComponent(msg5);
+            document.getElementById('wa-btn-6').href = baseUrl + encodeURIComponent(msg6);
+        }
+
+        function toggleMessageLanguage() {
+            const langText = document.getElementById('current-lang-text');
+            const waTitle = document.getElementById('wa-section-title');
+            
+            if (whatsappLanguage === "ar") {
+                whatsappLanguage = "en";
+                langText.innerText = "English 🇬🇧";
+                langText.style.color = "#2b6cb0";
+                waTitle.innerText = "Send Ready WhatsApp Messages (English Mode):";
+                
+                document.getElementById('wa-btn-1').innerText = "💬 1. Ask for Location + House Photo";
+                document.getElementById('wa-btn-2').innerText = "💬 2. Arrived at Location (At the Door)";
+                document.getElementById('wa-btn-3').innerText = "💬 3. University Order (At the Window)";
+                document.getElementById('wa-btn-4').innerText = "💬 4. Invoice Total & Payment Options";
+                document.getElementById('wa-btn-5').innerText = "💬 5. Send Professional Thank You Note";
+                document.getElementById('wa-btn-6').innerText = "💬 6. Remind Customer to Rate 5 Stars";
+            } else {
+                whatsappLanguage = "ar";
+                langText.innerText = "العربية 🇸🇦";
+                langText.style.color = "#27ae60";
+                waTitle.innerText = "إرسال رسالة جاهزة فورية للواتساب:";
+                
+                document.getElementById('wa-btn-1').innerText = "💬 1. طلب الموقع الصحيح + صورة المنزل";
+                document.getElementById('wa-btn-2').innerText = "💬 2. تم الوصول لموقعك (عند الباب)";
+                document.getElementById('wa-btn-3').innerText = "💬 3. خاص بالجامعة (عند الشباك)";
+                document.getElementById('wa-btn-4').innerText = "💬 4. إجمالي المبلغ وخيارات الدفع 💳";
+                document.getElementById('wa-btn-5').innerText = "💬 5. إرسال رسالة شكر راقية";
+                document.getElementById('wa-btn-6').innerText = "💬 6. تذكير بالتقييم في تطبيق طلبات";
+            }
+
+            if(currentActiveOrder) {
+                generateWhatsappLinks();
+            }
+        }
+
+        function archiveCurrentOrder() {
+            if(!currentActiveOrder) {
+                alert("لا يوجد طلب نشط حالياً!");
+                return;
+            }
+            savedOrdersList.push(currentActiveOrder);
+            localStorage.setItem('talabat_archive_v7', JSON.stringify(savedOrdersList));
+            renderArchiveTable();
+            clearLiveCardAndInputs();
+            alert("تم تسليم الطلب وأرشفته بنجاح 🚀");
+        }
+
+        function renderArchiveTable() {
+            const tbody = document.getElementById('archive-table-body');
+            tbody.innerHTML = "";
+
+            if(savedOrdersList.length === 0) {
+                tbody.innerHTML = `<tr id="empty-row"><td colspan="5" style="color: #a0aec0; font-style: italic; padding:15px;">لا توجد طلبات محفوظة حالياً</td></tr>`;
+                return;
+            }
+
+            savedOrdersList.forEach((order, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>#${order.id}</strong></td>
+                    <td>${order.phone}</td>
+                    <td>${order.store}</td>
+                    <td style="color:#d32f2f; font-weight:bold;">${order.price} ر.ع.</td>
+                    <td>
+                        <button class="row-btn btn-edit-row" onclick="editOrderInline(${index})">تعديل</button>
+                        <button class="row-btn btn-del-row" onclick="deleteOrderInline(${index})">حذف</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function editOrderInline(index) {
+            const order = savedOrdersList[index];
+            document.getElementById('input-id').value = order.id;
+            document.getElementById('input-phone').value = order.phone;
+            document.getElementById('input-store').value = order.store;
+            document.getElementById('input-address').value = order.address;
+            document.getElementById('input-price').value = order.price === "-" ? "" : order.price;
+
+            savedOrdersList.splice(index, 1);
+            localStorage.setItem('talabat_archive_v7', JSON.stringify(savedOrdersList));
+            renderArchiveTable();
+        }
+
+        function deleteOrderInline(index) {
+            if(confirm("هل تريد حذف الطلب من السجل?")) {
+                savedOrdersList.splice(index, 1);
+                localStorage.setItem('talabat_archive_v7', JSON.stringify(savedOrdersList));
+                renderArchiveTable();
+            }
+        }
+
+        function clearLiveCardAndInputs() {
+            currentActiveOrder = null;
+            document.getElementById('live-order-id').innerText = "رقم الطلب: #لم يحدد بعد";
+            document.getElementById('store-name').innerText = "-";
+            document.getElementById('delivery-address').innerText = "-";
+            document.getElementById('order-price').innerText = "-";
+            document.getElementById('live-status').innerText = "بانتظار البيانات";
+            document.getElementById('live-status').style.background = "#fff5eb";
+            document.getElementById('live-status').style.color = "var(--status-orange)";
+            
+            document.getElementById('link-phone').removeAttribute('href');
+            document.getElementById('link-gps').removeAttribute('href');
+            document.getElementById('wa-btn-1').removeAttribute('href');
+            document.getElementById('wa-btn-2').removeAttribute('href');
+            document.getElementById('wa-btn-3').removeAttribute('href');
+            document.getElementById('wa-btn-4').removeAttribute('href');
+            document.getElementById('wa-btn-5').removeAttribute('href');
+            document.getElementById('wa-btn-6').removeAttribute('href');
+
+            document.getElementById('input-id').value = "";
+            document.getElementById('input-phone').value = "";
+            document.getElementById('input-store').value = "";
+            document.getElementById('input-address').value = "";
+            document.getElementById('input-price').value = "";
+        }
+    </script>
+</body>
+</html>
